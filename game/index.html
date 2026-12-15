@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div class="title-block">
+      <h1><span class="lantern-dot" aria-hidden="true"></span>Twin Lanterns<span class="lantern-dot" aria-hidden="true"></span></h1>
+      <p class="tagline">Two pictures, seven secrets. Find every difference between the twins.</p>
+    </div>
+    <nav class="level-tabs" id="level-tabs" aria-label="Choose a level"></nav>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <div class="hud-card hud-card--diff">
+      <span class="hud-label">Differences</span>
+      <span class="hud-value"><strong id="diff-left">7</strong> left</span>
+      <span class="found-dots" id="found-dots" aria-hidden="true"></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <span class="hud-value"><strong id="clock">0:00</strong> <span class="hud-sub" id="par-label">/ par 2:30</span></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <span class="hud-value"><strong id="score">0</strong> <span class="hud-sub" id="streak-label">streak ×0</span></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <span class="hud-value"><strong id="mistakes">0</strong> <span class="hud-sub" id="hints-label">3 hints left</span></span>
+    </div>
+    <button class="hint-button" id="hint-button" type="button">Hint <span class="hint-cost">−40</span></button>
+  </section>
+
+  <section class="boards-wrap" id="boards-wrap">
+    <figure class="board-card">
+      <figcaption><span class="board-name">Picture A</span><span class="board-level" id="level-name-a"></span></figcaption>
+      <div class="board" id="board-a" role="button" tabindex="0" aria-label="Picture A. Click a spot that differs from picture B."></div>
+    </figure>
+    <div class="versus" aria-hidden="true">vs</div>
+    <figure class="board-card">
+      <figcaption><span class="board-name">Picture B</span><span class="board-level" id="level-name-b"></span></figcaption>
+      <div class="board" id="board-b" role="button" tabindex="0" aria-label="Picture B. Click a spot that differs from picture A."></div>
+    </figure>
+
+    <div class="complete-overlay" id="complete-overlay" hidden>
+      <div class="complete-panel">
+        <p class="complete-kicker" id="complete-kicker">Level complete</p>
+        <h2 id="complete-title">Harbor Dawn</h2>
+        <div class="stars" id="stars" aria-label="Star rating"></div>
+        <dl class="breakdown" id="breakdown"></dl>
+        <div class="complete-actions">
+          <button type="button" class="action-button action-button--ghost" id="replay-button">Replay level</button>
+          <button type="button" class="action-button action-button--primary" id="next-button">Next level →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status-bar">
+    <p class="status-message" id="status-message" role="status">Click a spot on either picture where the twins disagree.</p>
+    <p class="key-hints">
+      <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> lantern ring · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>3</kbd> level
+    </p>
+  </footer>
+</main>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
